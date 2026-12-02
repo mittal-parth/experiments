@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lok Bots · Character studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f1e5;color:#32263a;font:1rem system-ui}main{max-width:1100px;margin:auto;padding:6vw 5vw}h1{font:normal clamp(4rem,10vw,8rem)/1 Georgia;margin:0;letter-spacing:-.065em}header{border-bottom:2px solid;padding-bottom:1.5rem}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.4rem}figure{margin:0}img{display:block;width:100%;padding:10%;background:#eedfc4;border-radius:48% 48% 6px 6px}figure:nth-child(2) img{background:#dee7d6}figure:nth-child(3) img{background:#e6dce9}h2{font:2rem Georgia;margin:.7rem 0 .2rem}p{line-height:1.5}label{display:block;margin:1.4rem 0}select{font:inherit;padding:.4rem .8rem;color:inherit;background:transparent;border:1px solid;border-radius:.3rem}
+</style><main><header><h1>Lok Bots</h1><p>Three little characters from the kite terrace, the painted pond and the projection booth.</p></header>
+<label>Bot state <select id="state"><option>idle</option><option>thinking</option><option>working</option><option>waiting</option><option>blocked</option><option>done</option></select></label>
+<section>
+<figure><img data-bot="patang" src="svg/patang/idle.svg" alt="Patang, idle"><figcaption><h2>Patang</h2>A paper kite with a knotted tail.</figcaption></figure>
+<figure><img data-bot="lehar" src="svg/lehar/idle.svg" alt="Lehar, idle"><figcaption><h2>Lehar</h2>A pond scout in painted scales.</figcaption></figure>
+<figure><img data-bot="interval" src="svg/interval/idle.svg" alt="Interval, idle"><figcaption><h2>Interval</h2>A projectionist with twin reel ears.</figcaption></figure>
+</section></main><script>
+document.querySelector('select').addEventListener('change', event => {
+  for (const image of document.querySelectorAll('[data-bot]')) {
+    image.src = 'svg/' + image.dataset.bot + '/' + event.target.value + '.svg';
+    image.alt = image.dataset.bot + ', ' + event.target.value;
+  }
+});
+</script></html>

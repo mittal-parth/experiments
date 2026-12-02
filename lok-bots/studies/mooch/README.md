@@ -1,0 +1,7 @@
+# Mooch
+
+A neighbourhood comic sleuth reduced to one raised, twirled moustache. This is an original silhouette study. Its two eyes and all movement come from Open Bot Avatar.
+
+[Try Mooch in the upstream studio](https://dominikscholz.github.io/open-bot-avatar/?material=fluffy&color=783963&def=eyJ2ZXJzaW9uIjoxLCJpZCI6Im1vb2NoIiwibmFtZSI6Ik1vb2NoIiwiYm9keSI6eyJwYXRoIjoiTSAxMCAzOCBDIDEyIDM0IDE1IDM1IDE2IDQwIEMgMTggNDcgMjIgNDggMjcgNDMgQyAzNCAzNCA0MiAzMCA1MCAzNCBDIDU4IDMwIDY2IDM0IDczIDQzIEMgNzggNDggODIgNDcgODQgNDAgQyA4NSAzNSA4OCAzNCA5MCAzOCBDIDk2IDU2IDg0IDczIDY4IDc0IEMgNjAgNzUgNTUgNzIgNTAgNjcgQyA0NSA3MiA0MCA3NSAzMiA3NCBDIDE2IDczIDQgNTYgMTAgMzggWiJ9LCJleWVzIjp7IngiOjUwLCJ5Ijo0OSwic3BhY2luZyI6MTYsInNjYWxlIjoxfX0)
+
+![Flat still from the upstream renderer](mooch.svg)
