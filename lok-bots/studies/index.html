@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lok Bots · Screen tests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7efdf;color:#322635;font:16px/1.5 system-ui}main{max-width:900px;margin:auto;padding:24px}h1,h2{font:normal 3rem Georgia;margin:.4em 0}h2{font-size:2rem;margin:.3em 0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}svg{width:100%;display:block;touch-action:pan-y;background:#dbddc7;border-radius:48% 48% 8px 8px}article+article svg{background:#edd1ba}button{font:inherit;padding:6px 14px;border:1px solid;border-radius:20px;background:transparent;color:inherit}button[aria-pressed=true]{background:#322635;color:white}p{margin:.4em 0 1em}</style>
+<main><h1>Screen tests</h1><p>Move your pointer or drag sideways on a portrait to turn it.</p><section>
+<article><svg aria-label="Ila, the neighbourhood sleuth" role="img" viewBox="-72 -68 144 140"></svg><h2>Ila</h2><p>The neighbourhood sleuth. She spots a missing tiffin by the dabba carrier’s changed timetable.</p></article>
+<article><svg aria-label="Tara, the stunt double" role="img" viewBox="-72 -68 144 140"></svg><h2>Tara</h2><p>The stunt double. She counts the beats before riding a motorcycle through a breakaway wall on a Bombay film set.</p></article>
+</section><button aria-pressed="false">Thinking</button></main>
+<script>
+// Each form has a center and three radii in the same 3D coordinate system.
+// Positive z points toward the viewer. Hair, glasses and eyes share the head rig.
+function portrait(who, yaw, pitch, thinking = false) {
+  const forms = [];
+  const oval = (x,y,z,a,b,c,color) => forms.push({x,y,z,a,b,c,color});
+  const detective = who === 'Ila';
+  const skin = detective ? '#ac6746' : '#965332';
+  const hair = detective ? '#b5a9a4' : '#29243a';
+  const ink = '#302536';
+  const width = detective ? 34 : 37;
+  // The stunt double wears a padded shooting jacket and a silk neckerchief.
+  oval(0,40,-4,detective?39:49,23,17,detective?'#276d67':'#873748');
+  for(const side of [-1,1]) {
+    oval(side*(detective?26:35),37,1,detective?12:15,15,13,detective?'#34867a':'#bd6241');
+  }
+  oval(0,27,5,13,14,13,skin);
+  if(detective) {
+    // Overlapping folds of a sari pallu over the left shoulder.
+    for(let i=0;i<8;i++) oval(-24+i*3,30+i*3.4,13,7,9,4,i===0?'#e9af60':'#49958a');
+    oval(-29,-34,-13,17,17,16,hair);
+  } else {
+    oval(1,29,13,23,7,9,'#e6a447');
+    oval(18,37,15,7,13,5,'#d18b39');
+  }
+  oval(0,-6,0,width,detective?35:32,25,skin);
+  for(const side of [-1,1]){
+    oval(side*width,-4,0,5,8,6,skin);
+    if(detective) oval(side*width,3,4,3,4,3,'#d9a044');
+  }
+  if(detective) {
+    for(let i=-3;i<=3;i++) oval(i*8,-33+Math.abs(i)*1.7,6-Math.abs(i)*2,12,9,13,hair);
+  } else {
+    oval(0,-30,-1,39,24,26,hair);
+    for(const side of [-1,1]){
+      oval(side*32,-17,1,8,17,11,hair);
+      oval(side*14,-32,20,14,9,6,'#d2944d');
+      oval(side*14,-32,24,10,6,4,'#436777');
+      oval(side*14-3,-34,27,4,1.6,1,'#a5c6cb');
+    }
+    oval(0,-31,23,5,2,2,'#d2944d');
+  }
+  for(const side of [-1,1]){
+    const x=side*13;
+    if(detective) {
+      oval(x,-6,22,12,11,3,'#443141');
+      oval(x,-6,24,10,9,2,'#d89a71');
+    }
+    oval(x,-6,25,detective?7:8,7,3,'#fff2d9');
+    const px=x+Math.sin(yaw)*4+(thinking?1:0), py=-6+Math.sin(pitch)*3-(thinking?3:0);
+    oval(px,py,28,3.7,4.3,2,ink);
+    oval(px-1,py-1.6,30,1.1,1.1,1,'#fff7db');
+    oval(x,-17-(thinking&&side===1?4:0),21,8,2.7,3,hair);
+  }
+  if(detective) {
+    oval(0,-8,26,4,1.5,1,ink);
+    oval(0,-20,23,2,2.3,1,'#993747');
+  }
+  oval(0,2,25,detective?6:8,6,7,skin);
+  oval(thinking?4:1,13,22,thinking?3:7,1.7,1,ink);
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const pieces=forms.map(({x,y,z,a,b,c,color})=>{
+    const depth=z*cy-x*sy;
+    const u=x*cy+z*sy, v=y*cp-depth*sp;
+    // Eigenvalues of the projected ellipsoid give its visible ellipse.
+    const xx=(a*cy)**2+(c*sy)**2;
+    const yy=(a*sy*sp)**2+(b*cp)**2+(c*cy*sp)**2;
+    const xy=cy*sy*sp*(a*a-c*c);
+    const gap=Math.hypot(xx-yy,2*xy);
+    const angle=Math.atan2(2*xy,xx-yy)*90/Math.PI;
+    const rx=Math.sqrt((xx+yy+gap)/2),ry=Math.sqrt((xx+yy-gap)/2);
+    return {depth:depth*cp+y*sp,svg:'<ellipse transform="translate('+u+' '+v+') rotate('+angle+')" rx="'+rx+'" ry="'+ry+'" fill="url(#'+who+color.slice(1)+')"/>'};
+  });
+  const colors=[...new Set(forms.map(f=>f.color))];
+  const defs=colors.map(c=>'<radialGradient id="'+who+c.slice(1)+'" cx=".34" cy=".29" r=".79"><stop stop-color="'+c+'"/><stop offset=".58" stop-color="'+c+'"/><stop offset="1" stop-color="'+shade(c)+'"/></radialGradient>').join('');
+  return '<defs>'+defs+'</defs><ellipse cy="61" rx="37" ry="4" fill="#392826" opacity=".13"/>'+pieces.sort((a,b)=>a.depth-b.depth).map(p=>p.svg).join('');
+}
+function shade(hex){
+  return '#'+hex.slice(1).match(/../g).map(v=>Math.round(parseInt(v,16)*.62).toString(16).padStart(2,'0')).join('');
+}
+</script><script>
+const scenes=[...document.querySelectorAll('svg')];
+let thinking=false;
+scenes.forEach((svg,i)=>{
+  let yaw=i ? .14 : -.14,pitch=0;
+  const render=()=>svg.innerHTML=portrait(i?'Tara':'Ila',yaw,pitch,thinking);
+  function aim(e){
+    const b=svg.getBoundingClientRect();
+    yaw=Math.max(-1,Math.min(1,2*(e.clientX-b.left)/b.width-1))*.52;
+    pitch=(.5-(e.clientY-b.top)/b.height)*.35;
+    render();
+  }
+  svg.onpointermove=aim;
+  svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);aim(e)};
+  svg.onpointerleave=()=>{yaw=0;pitch=0;render()};
+  svg.addEventListener('pose',render);render();
+});
+document.querySelector('button').onclick=e=>{
+  thinking=!thinking;e.target.setAttribute('aria-pressed',thinking);
+  scenes.forEach(s=>s.dispatchEvent(new Event('pose')));
+};
+</script></html>
