@@ -6,6 +6,7 @@
 - Signed in with GitHub, used the promo code
 - Good that promo does not need CC if the value is 0
 - Followed the getting started docs. Ran the first curl request, and then added the MCP server.
+- Used it mainly for Cynos Scan in Cursor Cloud on the Grok 4.7 High model.
 
 ## Feedback
 
@@ -15,6 +16,7 @@
 - I was confused with what to do first. In my opinion, if a user has read the product page and then come to the dashboard, its probably a better idea show the 'Build your own' section _before_ the 'Try an Agent' section. Try an agent is only like a static demo so it could be just rephrased to examples and moved down.
 - Another way to look at it: I thought, 'Try an Agent' would allow me connect to GitHub, import my project and then run one of the pre-defined agents. But these were only static examples so they don't serve much purpose to the user as its not running on their data. It could be static data as well, how would the customer know
 - Since Cynos Scan is using the inference API under the hood, its possibly a good idea to include this as a trial agent as well (or the only example). This (at least to me) was the simplest use case of the inference API instead of the other more complex examples. This also fits in with what Averlon already does so explaining this becomes much easier. (Again, this is from my experience and if enterprise things otherwise then cool). 
+> Edit: After testing I understood why this is not an example. It does take up a very long time and a lot of tokens so perhaps not a good idea to do so._
     - I also liked that the scan comes with a CLI which is again more intuitive with a simple command for both humans and agents.
     - Better if it comes with the same connect your project from GitHub experience as mentioned earlier. I connect, scan runs on its own, and sends me a report or a PR, whichever preferred. Can be automatically converted into a CI that runs everytime a new push happens to keep them up to date. Essentially becomes my go to security scanner in CI. 
     - Good example to look at would be the PostHog setup experience. After connecting my project, the posthog wizard automatically reads my project, adds relevant analytics code to the repo and opens up a PR.
