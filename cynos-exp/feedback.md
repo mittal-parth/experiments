@@ -31,6 +31,29 @@
 
 ![](./Screenshot%202026-12-06%20at%2010.19.49 PM.png)
 
+## Scan results
 
+Full scans with `cynos scan . --headless` (`@averlon-ai/cynos` 0.3.2). Times are the CLI totals. Token counts are rounded from the CLI summary. The link is that run's `report.md`, copied unchanged.
 
+On the dashboard after these scans, overall spend is **$14.77**, with **41% saved**. **79M** tokens, **8.3K** requests, **99.8%** success rate.
 
+### [bindu](https://github.com/mittal-parth/bindu) (`e0b7dca00944`)
+
+- **Result:** 5 findings (2 medium, 2 low, 1 informational)
+- **Time:** 40m 55s total (scan phase 39m 10s)
+- **Tokens:** scan about 12.8 million in (10.4 million cached), 607 thousand out (533 thousand reasoning); review about 2.1 million in (1.9 million cached), 29 thousand out. Knowledge base $0.15
+- **Full analysis:** [bindu-report.md](./bindu-report.md)
+
+### [sadak](https://github.com/mittal-parth/sadak) (`4bbdf7e9e5e9`)
+
+- **Result:** 14 findings (2 high, 3 medium, 7 low, 2 informational)
+- **Time:** 33m 32s total (scan phase 31m 15s)
+- **Tokens:** scan about 9.6 million in (7.6 million cached), 328 thousand out (258 thousand reasoning); review about 2.4 million in (2.2 million cached), 39 thousand out. Knowledge base $0.24
+- **Full analysis:** [sadak-report.md](./sadak-report.md)
+
+### [claude-clan](https://github.com/mittal-parth/claude-clan) (`319a78b664a4`)
+
+- **Result:** 20 findings (3 high, 9 medium, 6 low, 2 informational)
+- **Time:** 57m 12s total (scan phase 53m 24s)
+- **Tokens:** scan about 31.9 million in (29.2 million cached), 1.1 million out (925 thousand reasoning); review about 5.2 million in (5.0 million cached), 36 thousand out. Knowledge base $0.20
+- **Full analysis:** [claude-clan-report.md](./claude-clan-report.md)

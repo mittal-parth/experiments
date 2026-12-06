@@ -1,0 +1,23 @@
+✓ Scan completed: 20 findings (3 high, 9 medium, 6 low, 2 informational)
+  scan id   133dc91b-cbcc-4e76-8c72-8527e0e35c82
+  report    /tmp/cynos-claude-clan-codex/state/plugins/codex-security/scans/claude-clan/codex-security-claude-clan-p3mNLA/report.md
+  results   /tmp/cynos-claude-clan-codex/state/plugins/codex-security/scans/claude-clan/codex-security-claude-clan-p3mNLA
+  SARIF     /tmp/cynos-claude-clan-codex/state/plugins/codex-security/averlon/scans/cynos-scan-20261206182324-cb8d22/reports/results.sarif
+  extras    /tmp/cynos-claude-clan-codex/state/plugins/codex-security/averlon/scans/cynos-scan-20261206182324-cb8d22
+
+Findings:
+  HIGH          GitHub installation token exposed in git process argv to other tenants  apps/server/src/clone.ts:28
+  HIGH          Repo-controlled .sudocity/worktrees symlink makes pruneWorktrees delete files outside the workspace  packages/cities/src/index.ts:610
+  HIGH          Bash path/metadata filter is lexical-only and the sandbox leaves /proc and egress open  packages/agent/src/tools.ts:63
+  MEDIUM        Login CSRF: OAuth callback accepts missing state and finish hop is not bound to the initiating browser  apps/server/src/routes/auth.ts:74
+  MEDIUM        No rate limiting on REST or WebSocket enables anonymous rescan and connection exhaustion  apps/server/src/workspaces.ts:947
+  MEDIUM        GitHub access token can persist in origin when an existing clone is reused  apps/server/src/clone.ts:28
+  MEDIUM        SQLite world store inside the clone is opened through symlinks, letting one workspace read and rewrite another user's world state  packages/world/src/index.ts:120
+  MEDIUM        Any user's import can evict another tenant's workspace, deleting their sessions and on-disk agent work  apps/server/src/workspaces.ts:501
+  MEDIUM        Concurrent sessions across workspaces can oversubscribe global and per-user budget ceilings  packages/agent/src/runner.ts:221
+  MEDIUM        Public demo read-only gate leaves unauthenticated server-work and shared GitHub quota commands reachable  apps/server/src/index.ts:873
+  … and 10 more: cynos scans findings 133dc91b-cbcc-4e76-8c72-8527e0e35c82
+
+Next:
+  cynos scans findings 133dc91b-cbcc-4e76-8c72-8527e0e35c82
+  cynos scans export 133dc91b-cbcc-4e76-8c72-8527e0e35c82 --format sarif --output results.sarif

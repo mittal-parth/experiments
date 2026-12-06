@@ -1,0 +1,17 @@
+✓ Scan completed: 5 findings (2 medium, 2 low, 1 informational)
+  scan id   00a53000-4b76-4186-bda0-87f147521469
+  report    /home/ubuntu/.codex/state/plugins/codex-security/scans/bindu/codex-security-bindu-tU5Zck/report.md
+  results   /home/ubuntu/.codex/state/plugins/codex-security/scans/bindu/codex-security-bindu-tU5Zck
+  SARIF     /home/ubuntu/.codex/state/plugins/codex-security/averlon/scans/cynos-scan-20261206180508-339215/reports/results.sarif
+  extras    /home/ubuntu/.codex/state/plugins/codex-security/averlon/scans/cynos-scan-20261206180508-339215
+
+Findings:
+  MEDIUM        Authenticated users can exhaust the shared API with unbounded request bodies and owner state  apps/api/src/http.ts:23
+  MEDIUM        No rate limiting on authentication or API endpoints  apps/api/src/http.ts:97
+  LOW           Fixture authentication loopback enforcement is skipped when BINDU_PUBLIC_ORIGIN is unset  apps/api/src/server.ts:49
+  LOW           Web app omits security headers (CSP, frame, HSTS, nosniff)  apps/web/src/app/layout.tsx:6
+  INFORMATIONAL Replay viewer iframe combines allow-scripts with allow-same-origin  apps/web/src/components/native-recording.tsx:54
+
+Next:
+  cynos scans findings 00a53000-4b76-4186-bda0-87f147521469
+  cynos scans export 00a53000-4b76-4186-bda0-87f147521469 --format sarif --output results.sarif

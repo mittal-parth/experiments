@@ -1,0 +1,23 @@
+✓ Scan completed: 14 findings (2 high, 3 medium, 7 low, 2 informational)
+  scan id   007ff7b6-fa88-465f-acfb-a51532b4e5b6
+  report    /tmp/cynos-sadak-codex/state/plugins/codex-security/scans/sadak/codex-security-sadak-cb89yn/report.md
+  results   /tmp/cynos-sadak-codex/state/plugins/codex-security/scans/sadak/codex-security-sadak-cb89yn
+  SARIF     /tmp/cynos-sadak-codex/state/plugins/codex-security/averlon/scans/cynos-scan-20261206182338-4e18ac/reports/results.sarif
+  extras    /tmp/cynos-sadak-codex/state/plugins/codex-security/averlon/scans/cynos-scan-20261206182338-4e18ac
+
+Findings:
+  HIGH          Missing per-record authorization lets any authenticated user read all Roznamcha households and health visits  game_engine/roznamcha/lib/store/store.ts:251
+  HIGH          Missing per-record authorization lets any authenticated user create, overwrite, and file other households' visits  game_engine/roznamcha/lib/store/store.ts:266
+  MEDIUM        Unauthenticated Roznamcha voice relay lets any peer spend the shared Sarvam API key  game_engine/roznamcha/server/relay.mjs:159
+  MEDIUM        No rate limiting on authentication and AI endpoints  game_engine/app/auth/callback/route.ts:4
+  MEDIUM        Worker image build context can capture nested environment files with production secrets  Dockerfile:54
+  LOW           Relay logs 'localhost' but binds the port on all interfaces  game_engine/roznamcha/server/relay.mjs:430
+  LOW           Caller-supplied workerId lets any authenticated user forge record attribution  game_engine/app/api/roz/visit/route.ts:27
+  LOW           Patient-name roster plausibility check only guards overwrites and uses weak substring matching  game_engine/roznamcha/lib/store/store.ts:376
+  LOW           NPC clue gate trusts client-supplied clue count, unlocking gated NPCs and voice rooms  game_engine/app/api/voice/token/route.ts:107
+  LOW           Open redirect in auth callback/confirm via unvalidated next parameter  game_engine/app/auth/callback/route.ts:13
+  … and 4 more: cynos scans findings 007ff7b6-fa88-465f-acfb-a51532b4e5b6
+
+Next:
+  cynos scans findings 007ff7b6-fa88-465f-acfb-a51532b4e5b6
+  cynos scans export 007ff7b6-fa88-465f-acfb-a51532b4e5b6 --format sarif --output results.sarif
