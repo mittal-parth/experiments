@@ -35,6 +35,8 @@
 
 Full scans with `cynos scan . --headless` (`@averlon-ai/cynos` 0.3.2). Times are the CLI totals. Token counts are rounded from the CLI summary. The link is that run's `report.md`, copied unchanged.
 
+On the dashboard after these scans, overall spend is **$14.77**, with **41% saved**. **79M** tokens, **8.3K** requests, **99.8%** success rate.
+
 ### [bindu](https://github.com/mittal-parth/bindu) (`e0b7dca00944`)
 
 - **Result:** 5 findings (2 medium, 2 low, 1 informational)
