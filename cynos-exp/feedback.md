@@ -1,0 +1,28 @@
+# Cynos 
+
+[Website](https://www.averlon.ai/cynos)
+
+## Process
+- Signed in with GitHub, used the promo code
+- Good that promo does not need CC if the value is 0
+- Followed the getting started docs. Ran the first curl request, and then added the MCP server.
+
+## Feedback
+
+- Could show filters categories (providers like Meta) in the Models section
+- After billing, auto redirect to the 'Getting Started' section so that the users nows what to do
+- nit: Could consider the product tagline to be something like the _auto mode for cyber agents_ OR _Cursor Router for Cyber Security_
+- I was confused with what to do first. In my opinion, if a user has read the product page and then come to the dashboard, its probably a better idea show the 'Build your own' section _before_ the 'Try an Agent' section. Try an agent is only like a static demo so it could be just rephrased to examples and moved down.
+- Another way to look at it: I thought, 'Try an Agent' would allow me connect to GitHub, import my project and then run one of the pre-defined agents. But these were only static examples so they don't serve much purpose to the user as its not running on their data. It could be static data as well, how would the customer know
+- The first request using curl can take time - would be good if there is some indication with logs / similar. The request may also timeout.
+- Good to have a direct 'Add to Claude Code', 'Add to Codex', 'Add to Cursor' etc button for MCP config
+
+
+### UI
+- Dark mode's billing section does not follow the dark theme
+
+![](./Screenshot%202026-12-06%20at%2010.19.49 PM.png)
+
+
+
+
