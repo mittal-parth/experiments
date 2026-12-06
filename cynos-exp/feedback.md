@@ -31,6 +31,29 @@
 
 ![](./Screenshot%202026-12-06%20at%2010.19.49 PM.png)
 
+## Scan results
 
+Full scans with `cynos scan . --headless` (`@averlon-ai/cynos` 0.3.2). Time and tokens are the CLI's own end summary. The link is that run's `report.md`, copied unchanged.
+
+### [bindu](https://github.com/mittal-parth/bindu) (`e0b7dca00944`)
+
+- **Result:** 5 findings (2 medium, 2 low, 1 informational)
+- **Time:** 40m 55s total (scan phase 39m 10s)
+- **Tokens:** scan 12,768,569 in (10,400,125 cached) · 607,074 out (533,257 reasoning); review 2,135,200 in (1,948,416 cached) · 29,205 out. Knowledge base $0.15
+- **Full analysis:** [bindu-report.md](./bindu-report.md)
+
+### [sadak](https://github.com/mittal-parth/sadak) (`4bbdf7e9e5e9`)
+
+- **Result:** 14 findings (2 high, 3 medium, 7 low, 2 informational)
+- **Time:** 33m 32s total (scan phase 31m 15s)
+- **Tokens:** scan 9,605,816 in (7,626,675 cached) · 328,344 out (257,526 reasoning); review 2,438,746 in (2,243,328 cached) · 38,894 out. Knowledge base $0.24
+- **Full analysis:** [sadak-report.md](./sadak-report.md)
+
+### [claude-clan](https://github.com/mittal-parth/claude-clan) (`319a78b664a4`)
+
+- **Result:** 20 findings (3 high, 9 medium, 6 low, 2 informational)
+- **Time:** 57m 12s total (scan phase 53m 24s)
+- **Tokens:** scan 31,919,298 in (29,206,656 cached) · 1,057,241 out (925,139 reasoning); review 5,215,163 in (5,000,960 cached) · 36,449 out. Knowledge base $0.20
+- **Full analysis:** [claude-clan-report.md](./claude-clan-report.md)
 
 
