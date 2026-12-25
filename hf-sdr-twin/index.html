@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HF-SDR Digital Twin · Bharat Electronics</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="assets/bel-logo.png" alt="Bharat Electronics" />
+    <div class="top-copy">
+      <p class="eyebrow">Man-portable HF radio · demonstration model</p>
+      <h1>HF-SDR Digital Twin</h1>
+    </div>
+    <p class="badge">Not a live radio</p>
+  </header>
+
+  <main class="layout">
+    <section class="stage" aria-label="Operating picture">
+      <div class="scene" id="scene">
+        <img id="sceneImg" src="assets/scene-mountain.jpg" alt="High mountain post" />
+        <div class="scene-caption">
+          <span id="sceneKicker">High post</span>
+          <strong id="sceneTitle">Hills block the long path</strong>
+        </div>
+      </div>
+
+      <div class="radio-card">
+        <img id="radioImg" src="assets/radio-front.jpg" alt="HF-SDR front panel" />
+        <div class="screen" id="screen" aria-live="polite">
+          <span id="screenState">STANDBY</span>
+          <strong id="screenFreq">07.250000</strong>
+          <span id="screenMode">USB · CLEAR</span>
+        </div>
+        <p class="radio-note">Product photograph. The readout is driven by the model.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Set up the twin">
+      <h2>Set the radio</h2>
+      <p class="lede">Change a control. The twin recomputes the link, and the diagram below redraws the field deployment end to end for that combination. Nothing here is a pre-recorded clip.</p>
+
+      <fieldset>
+        <legend>Ground</legend>
+        <div class="choices" id="terrainChoices"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Antenna</legend>
+        <div class="choices" id="antennaChoices"></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>12 V DC supply</legend>
+        <div class="choices" id="powerChoices"></div>
+      </fieldset>
+
+      <label class="field">
+        <span>Frequency <em id="freqReadout">7.250000 MHz</em></span>
+        <input id="freq" type="range" min="1.5" max="30" step="0.025" value="7.25" />
+      </label>
+
+      <div class="split">
+        <label class="field">
+          <span>Modulation</span>
+          <select id="modulation">
+            <option value="AM">AM</option>
+            <option value="CW">CW</option>
+            <option value="USB" selected>USB</option>
+            <option value="LSB">LSB</option>
+            <option value="ISB">ISB</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Mode</span>
+          <select id="mode">
+            <option value="clear">Clear</option>
+            <option value="secure">Secure</option>
+            <option value="fh">Frequency hopping</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="split">
+        <label class="field">
+          <span>Link establishment</span>
+          <select id="ale">
+            <option value="manual">Manual</option>
+            <option value="2g">2G ALE · MIL-STD-188-141B</option>
+            <option value="3g" selected>3G ALE · STANAG 4538</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Traffic</span>
+          <select id="traffic">
+            <option value="voice">Voice</option>
+            <option value="data">Data</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="establish" type="button">Establish link</button>
+    </section>
+
+    <section class="diagram-card" aria-label="Setup diagram">
+      <p class="eyebrow">Pictorial diagram</p>
+      <h2>This combination</h2>
+      <p class="lede">The strip follows the field deployment from the site to the far set. The picture below is the same setup on the ground.</p>
+      <svg id="deployment" viewBox="0 0 920 168" role="img" aria-label="End-to-end field deployment for the current setup"></svg>
+      <svg id="diagram" viewBox="0 0 920 340" role="img" aria-label="Diagram of the current radio setup"></svg>
+      <p class="diagram-caption" id="diagramCaption"></p>
+    </section>
+
+    <section class="result" aria-live="polite">
+      <div class="result-head">
+        <div>
+          <p class="eyebrow">Modelled result</p>
+          <h2 id="resultTitle">Ready to establish</h2>
+        </div>
+        <div class="meter" aria-hidden="true">
+          <span id="meterFill"></span>
+        </div>
+        <strong class="score" id="scoreLabel">—</strong>
+        <div class="range-readout">
+          <span>Range</span>
+          <strong id="rangeLabel">—</strong>
+          <em id="rangeClass">Demonstration</em>
+        </div>
+      </div>
+      <dl class="stats">
+        <div><dt>Link</dt><dd id="statLink">Waiting</dd></div>
+        <div><dt>Link strength</dt><dd id="statStrength">—</dd></div>
+        <div><dt>Range</dt><dd id="statRange">—</dd></div>
+        <div><dt>Establish</dt><dd id="statTime">—</dd></div>
+        <div><dt>Traffic</dt><dd id="statTraffic">Voice</dd></div>
+        <div><dt>Protection</dt><dd id="statProtect">Clear</dd></div>
+      </dl>
+      <ul class="reasons" id="reasons"></ul>
+      <p class="disclaimer">This twin uses the published HF-SDR specification and a simple demonstration model of antenna, ground, and frequency. The kilometre range is a demonstration estimate. The published claim is short and medium range only. It is not a measured trial, and it does not show encryption keys, hop sequences, or internal waveforms.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
