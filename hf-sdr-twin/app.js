@@ -258,9 +258,207 @@ function sceneFor(s) {
   return TERRAIN[s.terrain];
 }
 
+function svgEl(name, attrs, text) {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", name);
+  Object.entries(attrs || {}).forEach(([key, value]) => el.setAttribute(key, value));
+  if (text) el.textContent = text;
+  return el;
+}
+
+function groundY(terrain) {
+  if (terrain === "desert") return 236;
+  if (terrain === "coast") return 228;
+  if (terrain === "cantonment") return 232;
+  return 246;
+}
+
+function drawGround(svg, terrain) {
+  const y = groundY(terrain);
+  if (terrain === "mountain") {
+    svg.appendChild(svgEl("path", { d: "M0 246 L 210 246 C 250 246, 270 168, 330 150 C 390 132, 430 188, 490 176 C 560 160, 600 128, 660 156 C 710 178, 740 220, 780 232 L 920 232 L 920 340 L 0 340 Z", fill: "#d7c4a4" }));
+    svg.appendChild(svgEl("path", { d: "M300 168 L 348 92 L 400 164 Z", fill: "#b7c4b0" }));
+    svg.appendChild(svgEl("path", { d: "M560 168 L 628 78 L 700 170 Z", fill: "#c5d0bc" }));
+    svg.appendChild(svgEl("text", { x: 470, y: 318, fill: "#6d5b45", "font-size": 13, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "High post"));
+  } else if (terrain === "desert") {
+    svg.appendChild(svgEl("path", { d: "M0 236 C 160 214, 280 252, 460 228 C 640 204, 760 248, 920 222 L 920 340 L 0 340 Z", fill: "#e6c98a" }));
+    svg.appendChild(svgEl("path", { d: "M0 268 C 180 250, 340 286, 520 262 C 700 238, 800 274, 920 256 L 920 340 L 0 340 Z", fill: "#ddb56a" }));
+    svg.appendChild(svgEl("text", { x: 470, y: 318, fill: "#7a5a28", "font-size": 13, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "Open desert"));
+  } else if (terrain === "coast") {
+    svg.appendChild(svgEl("path", { d: "M0 228 L 300 228 L 340 250 L 340 340 L 0 340 Z", fill: "#d9c7a2" }));
+    svg.appendChild(svgEl("path", { d: "M340 250 C 430 236, 520 266, 620 246 L 620 340 L 340 340 Z", fill: "#8ec4de" }));
+    svg.appendChild(svgEl("path", { d: "M620 246 L 660 228 L 920 228 L 920 340 L 620 340 Z", fill: "#d9c7a2" }));
+    svg.appendChild(svgEl("text", { x: 470, y: 318, fill: "#1d5f7a", "font-size": 13, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "Coast"));
+  } else {
+    svg.appendChild(svgEl("rect", { x: 0, y: 232, width: 920, height: 108, fill: "#d5e3c8" }));
+    svg.appendChild(svgEl("rect", { x: 400, y: 176, width: 64, height: 56, fill: "#efe6d6", stroke: "#cbbfae" }));
+    svg.appendChild(svgEl("rect", { x: 478, y: 162, width: 78, height: 70, fill: "#f7f1e6", stroke: "#cbbfae" }));
+    svg.appendChild(svgEl("polygon", { points: "400,176 432,154 464,176", fill: "#c9846a" }));
+    svg.appendChild(svgEl("polygon", { points: "478,162 517,136 556,162", fill: "#b56b58" }));
+    svg.appendChild(svgEl("text", { x: 470, y: 318, fill: "#3f5a38", "font-size": 13, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "Cantonment"));
+  }
+  svg.appendChild(svgEl("rect", { x: 86, y: y, width: 128, height: 8, fill: "rgba(12,28,43,0.08)" }));
+}
+
+function antennaTop(antenna, groundY) {
+  if (antenna === "whip") return groundY - 92;
+  if (antenna === "dipole") return groundY - 58;
+  return groundY - 40;
+}
+
+function drawAntenna(svg, antenna, x, y, live) {
+  const stroke = live ? "#0c1c2b" : "#8aa0ae";
+  const top = antennaTop(antenna, y);
+  if (antenna === "whip") {
+    svg.appendChild(svgEl("line", { x1: x, y1: y - 22, x2: x, y2: top, stroke, "stroke-width": 3 }));
+    svg.appendChild(svgEl("circle", { cx: x, cy: top, r: 3.5, fill: stroke }));
+  } else if (antenna === "dipole") {
+    svg.appendChild(svgEl("line", { x1: x - 52, y1: y, x2: x - 52, y2: top, stroke, "stroke-width": 3 }));
+    svg.appendChild(svgEl("line", { x1: x + 52, y1: y, x2: x + 52, y2: top, stroke, "stroke-width": 3 }));
+    svg.appendChild(svgEl("line", { x1: x - 52, y1: top, x2: x + 52, y2: top, stroke, "stroke-width": 3 }));
+    svg.appendChild(svgEl("line", { x1: x, y1: y - 22, x2: x, y2: top, stroke, "stroke-width": 2 }));
+  } else {
+    svg.appendChild(svgEl("line", { x1: x - 70, y1: y, x2: x - 70, y2: top, stroke, "stroke-width": 3 }));
+    svg.appendChild(svgEl("line", { x1: x + 70, y1: y, x2: x + 70, y2: top, stroke, "stroke-width": 3 }));
+    svg.appendChild(svgEl("line", { x1: x - 70, y1: top, x2: x + 70, y2: top, stroke, "stroke-width": 3 }));
+    svg.appendChild(svgEl("line", { x1: x, y1: y - 22, x2: x, y2: top, stroke, "stroke-width": 2 }));
+  }
+  svg.appendChild(svgEl("text", {
+    x, y: top - 8, fill: live ? "#0c1c2b" : "#8aa0ae", "font-size": 12, "text-anchor": "middle", "font-family": "Barlow, sans-serif",
+  }, antenna === "whip" ? "Whip" : antenna === "dipole" ? "Dipole" : "NVIS"));
+}
+
+function drawPower(svg, power, x, y) {
+  if (power === "off") {
+    svg.appendChild(svgEl("text", { x, y: y + 4, fill: "#b43333", "font-size": 13, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "Power off"));
+    return;
+  }
+  if (power === "battery") {
+    svg.appendChild(svgEl("rect", { x: x - 28, y: y - 10, width: 28, height: 16, rx: 2, fill: "#1f8a4c" }));
+    svg.appendChild(svgEl("rect", { x: x, y: y - 6, width: 4, height: 8, fill: "#1f8a4c" }));
+  } else if (power === "vehicle") {
+    svg.appendChild(svgEl("rect", { x: x - 46, y: y - 14, width: 40, height: 14, rx: 3, fill: "#3d5a45" }));
+    svg.appendChild(svgEl("circle", { cx: x - 36, cy: y + 4, r: 4, fill: "#0c1c2b" }));
+    svg.appendChild(svgEl("circle", { cx: x - 16, cy: y + 4, r: 4, fill: "#0c1c2b" }));
+  } else {
+    svg.appendChild(svgEl("rect", { x: x - 26, y: y - 12, width: 32, height: 20, rx: 3, fill: "#0b6f9c" }));
+    svg.appendChild(svgEl("rect", { x: x - 20, y: y - 18, width: 8, height: 6, fill: "#0b6f9c" }));
+  }
+  const label = power === "battery" ? "Battery" : power === "vehicle" ? "Vehicle 12 V" : "Field supply";
+  svg.appendChild(svgEl("text", { x: x + 12, y: y + 4, fill: "#173042", "font-size": 13, "font-family": "Barlow, sans-serif" }, label));
+}
+
+function farStationX(terrain, rangeKm, live) {
+  if (!live) return terrain === "coast" ? 800 : 790;
+  if (terrain === "coast") return Math.min(860, 700 + Math.round(rangeKm * 0.7));
+  return Math.min(840, 390 + Math.round(rangeKm * 1.7));
+}
+
+function drawDiagram(s, model) {
+  const svg = $("diagram");
+  svg.innerHTML = "";
+  svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 920, height: 340, fill: "#f4fafc" }));
+  svg.appendChild(svgEl("path", { d: "M0 78 C 180 58, 360 92, 540 70 C 700 52, 820 84, 920 66 L 920 108 C 760 124, 620 96, 460 112 C 280 130, 140 100, 0 118 Z", fill: "#d7eef8" }));
+  svg.appendChild(svgEl("text", { x: 470, y: 96, fill: "#5c8aa3", "font-size": 12, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "Sky path"));
+  drawGround(svg, s.terrain);
+
+  const live = s.power !== "off" && model.rangeKm > 0;
+  const color = model.quality >= 75 ? "#1f8a4c" : model.quality >= 50 ? "#0096d1" : model.quality >= 30 ? "#b86a12" : "#b43333";
+  const nearX = 150;
+  const y = groundY(s.terrain);
+  const farY = s.terrain === "mountain" ? 232 : y;
+  const farX = farStationX(s.terrain, model.rangeKm, live);
+  const blocked = s.terrain === "mountain" && s.antenna !== "nvis";
+  const startY = antennaTop(s.antenna, y);
+
+  if (s.power !== "off") {
+    const peak = s.antenna === "nvis" ? 48 : blocked ? 150 : 62;
+    const endY = antennaTop("nvis", farY) + 8;
+    svg.appendChild(svgEl("path", {
+      d: `M${nearX} ${startY} Q ${(nearX + farX) / 2} ${peak} ${farX} ${endY}`,
+      fill: "none",
+      stroke: color,
+      "stroke-width": 3.5,
+      "stroke-dasharray": live && !blocked ? "0" : "8 7",
+    }));
+    const controlX = (nearX + farX) / 2;
+    const pointOnPath = (t) => {
+      const u = 1 - t;
+      return {
+        x: u * u * nearX + 2 * u * t * controlX + t * t * farX,
+        y: u * u * startY + 2 * u * t * peak + t * t * endY,
+      };
+    };
+    if (s.mode === "fh" && live) {
+      [0.22, 0.4, 0.58, 0.76].forEach((t) => {
+        const hop = pointOnPath(t);
+        svg.appendChild(svgEl("circle", { cx: hop.x, cy: hop.y, r: 4.5, fill: "#0c1c2b" }));
+      });
+    }
+    const mid = pointOnPath(0.5);
+    const midX = mid.x;
+    const midY = mid.y - 16;
+    if (s.traffic === "data") {
+      svg.appendChild(svgEl("rect", { x: midX - 16, y: midY - 8, width: 10, height: 10, fill: color }));
+      svg.appendChild(svgEl("rect", { x: midX - 2, y: midY - 8, width: 10, height: 10, fill: color }));
+      svg.appendChild(svgEl("rect", { x: midX + 12, y: midY - 8, width: 10, height: 10, fill: color }));
+    } else {
+      svg.appendChild(svgEl("path", {
+        d: `M${midX - 18} ${midY} Q ${midX - 9} ${midY - 10} ${midX} ${midY} Q ${midX + 9} ${midY + 10} ${midX + 18} ${midY}`,
+        fill: "none", stroke: color, "stroke-width": 2,
+      }));
+    }
+  }
+
+  svg.appendChild(svgEl("rect", {
+    x: nearX - 30, y: y - 22, width: 60, height: 22, rx: 4,
+    fill: s.power === "off" ? "#9aabb6" : "#1f6b3a",
+  }));
+  svg.appendChild(svgEl("text", { x: nearX, y: y - 7, fill: "white", "font-size": 11, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "HF-SDR"));
+  if (s.mode === "secure" && s.power !== "off") {
+    svg.appendChild(svgEl("rect", { x: nearX + 34, y: y - 40, width: 16, height: 12, rx: 2, fill: "#0c1c2b" }));
+    svg.appendChild(svgEl("path", { d: `M${nearX + 38} ${y - 40} Q ${nearX + 42} ${y - 50} ${nearX + 46} ${y - 40}`, fill: "none", stroke: "#0c1c2b", "stroke-width": 2 }));
+  }
+  drawAntenna(svg, s.antenna, nearX, y, s.power !== "off");
+  drawPower(svg, s.power, nearX, y + 28);
+
+  svg.appendChild(svgEl("rect", {
+    x: farX - 24, y: farY - 20, width: 48, height: 20, rx: 4,
+    fill: live ? "#0c1c2b" : "#c5d2da",
+  }));
+  svg.appendChild(svgEl("text", { x: farX, y: farY - 6, fill: live ? "white" : "#173042", "font-size": 11, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "Far set"));
+  svg.appendChild(svgEl("line", {
+    x1: farX, y1: farY - 20, x2: farX, y2: farY - 48,
+    stroke: live ? "#0c1c2b" : "#8aa0ae", "stroke-width": 2,
+  }));
+
+  if (s.power === "off") {
+    svg.appendChild(svgEl("text", { x: 470, y: 64, fill: "#b43333", "font-size": 16, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "No link · set is off"));
+  } else if (!live) {
+    svg.appendChild(svgEl("text", { x: 470, y: 64, fill: color, "font-size": 16, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "Path does not hold"));
+  } else if (blocked) {
+    svg.appendChild(svgEl("text", { x: 470, y: 64, fill: "#b86a12", "font-size": 15, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "Hills sit on this path"));
+  } else if (s.antenna === "nvis") {
+    svg.appendChild(svgEl("text", { x: 470, y: 64, fill: color, "font-size": 15, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, "NVIS path, high and short"));
+  } else {
+    svg.appendChild(svgEl("text", { x: 470, y: 64, fill: color, "font-size": 15, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, `${model.rangeClass} path · ${model.rangeKm} km`));
+  }
+
+  const mode = s.mode === "fh" ? "FH" : s.mode === "secure" ? "Secure" : "Clear";
+  const ale = s.ale === "3g" ? "3G ALE" : s.ale === "2g" ? "2G ALE" : "Manual";
+  const traffic = s.traffic === "data" ? `${dataRate(s.modulation)} kbps` : "Voice";
+  const line = `${s.freq.toFixed(3)} MHz · ${s.modulation} · ${mode} · ${ale} · ${traffic}`;
+  svg.appendChild(svgEl("text", { x: 24, y: 28, fill: "#0c1c2b", "font-size": 15, "font-family": "Barlow, sans-serif" }, line));
+  svg.appendChild(svgEl("text", { x: 896, y: 28, fill: color, "font-size": 15, "text-anchor": "end", "font-family": "Barlow, sans-serif" }, `Strength ${model.quality} · ${model.rangeKm} km`));
+
+  const caption = `${TERRAIN[s.terrain].label} · ${ANTENNA[s.antenna].label} · ${POWER[s.power].label} · ${line} · strength ${model.quality} · ${model.rangeKm} km ${model.rangeClass}`;
+  svg.setAttribute("aria-label", caption);
+  $("diagramCaption").textContent = caption;
+}
+
 function render() {
   const model = evaluate(state);
   const scene = sceneFor(state);
+  drawDiagram(state, model);
   $("sceneImg").src = scene.image;
   $("sceneImg").alt = scene.alt;
   $("sceneKicker").textContent = scene.kicker;

@@ -64,7 +64,7 @@ h1 { font-family: "Barlow Condensed", sans-serif; font-size: 40px; letter-spacin
   gap: 18px;
   padding: 12px 28px 28px;
 }
-.stage, .panel, .result {
+.stage, .panel, .result, .diagram-card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 18px;
@@ -181,9 +181,30 @@ button#establish {
 }
 button#establish:disabled { opacity: 0.6; cursor: wait; }
 
+.diagram-card,
 .result {
   grid-column: 1 / -1;
   padding: 18px 20px 16px;
+}
+.diagram-card h2 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 32px;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.diagram-card .lede { margin: 0 0 10px; }
+.diagram-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #f4fafc;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.diagram-caption {
+  margin: 8px 2px 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 .result-head {
   display: grid;

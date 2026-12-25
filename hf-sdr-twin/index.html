@@ -39,7 +39,7 @@
 
     <section class="panel" aria-label="Set up the twin">
       <h2>Set the radio</h2>
-      <p class="lede">Change a control. The twin recomputes the link from the new setup. Nothing here is a pre-recorded clip.</p>
+      <p class="lede">Change a control. The twin recomputes the link, and the diagram below redraws for that combination. Nothing here is a pre-recorded clip.</p>
 
       <fieldset>
         <legend>Ground</legend>
@@ -101,6 +101,14 @@
       </div>
 
       <button id="establish" type="button">Establish link</button>
+    </section>
+
+    <section class="diagram-card" aria-label="Setup diagram">
+      <p class="eyebrow">Pictorial diagram</p>
+      <h2>This combination</h2>
+      <p class="lede">Ground, antenna, supply, path, and the selected mode are drawn for the current setup.</p>
+      <svg id="diagram" viewBox="0 0 920 340" role="img" aria-label="Diagram of the current radio setup"></svg>
+      <p class="diagram-caption" id="diagramCaption"></p>
     </section>
 
     <section class="result" aria-live="polite">
