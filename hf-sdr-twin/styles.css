@@ -187,9 +187,23 @@ button#establish:disabled { opacity: 0.6; cursor: wait; }
 }
 .result-head {
   display: grid;
-  grid-template-columns: 1fr minmax(160px, 280px) auto;
+  grid-template-columns: 1fr minmax(140px, 240px) auto auto;
   gap: 16px;
   align-items: center;
+}
+.range-readout span,
+.range-readout em {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-style: normal;
+}
+.range-readout strong {
+  display: block;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 36px;
+  color: var(--navy);
+  line-height: 1;
 }
 .result h2 { font-family: "Barlow Condensed", sans-serif; font-size: 34px; color: var(--navy); }
 .meter {
@@ -208,7 +222,7 @@ button#establish:disabled { opacity: 0.6; cursor: wait; }
 .score { font-family: "Barlow Condensed", sans-serif; font-size: 36px; color: var(--navy); }
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin: 16px 0 8px;
 }

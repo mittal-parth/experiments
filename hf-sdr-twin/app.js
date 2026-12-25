@@ -104,6 +104,16 @@ function frequencyFit(terrain, antenna, freq) {
   return freq >= 4 && freq <= 16 ? 0.86 : 0.66;
 }
 
+function baseRangeKm(terrain, antenna) {
+  const table = {
+    mountain: { whip: 35, dipole: 55, nvis: 70 },
+    desert: { whip: 140, dipole: 220, nvis: 80 },
+    coast: { whip: 120, dipole: 200, nvis: 70 },
+    cantonment: { whip: 90, dipole: 160, nvis: 60 },
+  };
+  return table[terrain][antenna];
+}
+
 function dataRate(modulation) {
   return { AM: 9.6, CW: 0.1, USB: 48, LSB: 48, ISB: 96 }[modulation];
 }
@@ -115,6 +125,8 @@ function evaluate(s) {
       quality: 0,
       link: "No power",
       seconds: null,
+      rangeKm: 0,
+      rangeClass: "No usable range",
       title: "The set is dark",
       reasons: ["Power is off. The HF-SDR runs from 12 V DC: battery, vehicle, or field supply."],
     };
@@ -133,6 +145,8 @@ function evaluate(s) {
       quality: 0,
       link: "Out of band",
       seconds: null,
+      rangeKm: 0,
+      rangeClass: "No usable range",
       title: "Frequency is outside the radio",
       reasons: ["The operating range is 1.5 MHz to 30 MHz."],
     };
@@ -211,7 +225,17 @@ function evaluate(s) {
     title = "Link does not hold";
   }
 
-  return { quality, link, seconds, title, reasons };
+  let rangeKm = 0;
+  let rangeClass = "No usable range";
+  if (quality >= 30) {
+    rangeKm = Math.round(baseRangeKm(s.terrain, s.antenna) * freqFit * (inChannel ? 1 : 0.86));
+    rangeClass = rangeKm >= 100 ? "Medium" : "Short";
+    reasons.push(`Demonstration range is ${rangeKm} km, classed as ${rangeClass.toLowerCase()}. The published claim is short and medium range. This kilometre figure is not a BEL trial result.`);
+  } else {
+    reasons.push("The link is too weak for a usable range in this demonstration model.");
+  }
+
+  return { quality, link, seconds, rangeKm, rangeClass, title, reasons };
 }
 
 function sceneFor(s) {
@@ -257,8 +281,12 @@ function render() {
   $("scoreLabel").textContent = state.power === "off" ? "0" : String(model.quality);
   $("meterFill").style.width = `${model.quality}%`;
   $("meterFill").style.background = model.quality >= 75 ? "#1f8a4c" : model.quality >= 50 ? "#0096d1" : model.quality >= 30 ? "#b86a12" : "#b43333";
+  $("rangeLabel").textContent = `${model.rangeKm} km`;
+  $("rangeClass").textContent = `${model.rangeClass} · demonstration`;
 
   $("statLink").textContent = state.phase === "done" ? model.link : state.phase === "linking" ? "Calling" : model.link;
+  $("statStrength").textContent = String(model.quality);
+  $("statRange").textContent = `${model.rangeKm} km · ${model.rangeClass}`;
   $("statTime").textContent = model.seconds == null ? "—" : `${model.seconds} s`;
   $("statTraffic").textContent = state.traffic === "data" ? `${dataRate(state.modulation)} kbps` : "Voice";
   $("statProtect").textContent = state.mode === "secure" ? "Secure" : state.mode === "fh" ? "Hopping" : "Clear";
