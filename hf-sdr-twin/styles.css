@@ -201,6 +201,7 @@ button#establish:disabled { opacity: 0.6; cursor: wait; }
   border: 1px solid var(--line);
   border-radius: 14px;
 }
+.diagram-card svg + svg { margin-top: 10px; }
 .diagram-caption {
   margin: 8px 2px 0;
   color: var(--muted);

@@ -353,6 +353,111 @@ function farStationX(terrain, rangeKm, live) {
   return Math.min(840, 390 + Math.round(rangeKm * 1.7));
 }
 
+function deploymentSteps(s, model) {
+  const powered = s.power !== "off";
+  const holds = powered && model.rangeKm > 0;
+  const blocked = s.terrain === "mountain" && s.antenna !== "nvis";
+  const mode = s.mode === "fh" ? "FH" : s.mode === "secure" ? "Secure" : "Clear";
+  const ale = s.ale === "3g" ? "3G ALE" : s.ale === "2g" ? "2G ALE" : "Manual";
+  const traffic = s.traffic === "data" ? `${dataRate(s.modulation)} kbps` : "Voice";
+  const call = s.phase === "linking" ? "Calling" : `${ale} · ${mode}`;
+  return [
+    { title: "Site", detail: TERRAIN[s.terrain].label, state: "ok", kind: "site" },
+    { title: "Supply", detail: powered ? POWER[s.power].label : "Power off", state: powered ? "ok" : "fail", kind: "supply" },
+    { title: "Antenna", detail: powered ? ANTENNA[s.antenna].label : "Not erected", state: powered ? "ok" : "stop", kind: "antenna" },
+    { title: "ATU", detail: powered ? "In-built match" : "Idle", state: powered ? "ok" : "stop", kind: "atu" },
+    { title: "Call", detail: powered ? `${s.freq.toFixed(3)} MHz` : "No call", note: powered ? call : s.modulation, state: powered ? "ok" : "stop", kind: "call" },
+    { title: "Path", detail: holds ? `${model.rangeKm} km ${model.rangeClass}` : powered ? "Does not hold" : "No path", note: holds && blocked ? "Hills on path" : "", state: !powered ? "stop" : !holds ? "fail" : blocked || model.quality < 75 ? "warn" : "ok", kind: "path" },
+    { title: "Far set", detail: holds ? traffic : "No traffic", state: holds ? "ok" : "stop", kind: "far" },
+  ];
+}
+
+function drawStepIcon(svg, step, s, x, y, color) {
+  if (step.kind === "site") {
+    if (s.terrain === "desert") {
+      svg.appendChild(svgEl("path", { d: `M${x - 18} ${y + 8} Q ${x - 6} ${y - 8} ${x + 4} ${y + 4} Q ${x + 12} ${y - 4} ${x + 18} ${y + 8} Z`, fill: color }));
+    } else if (s.terrain === "coast") {
+      svg.appendChild(svgEl("path", { d: `M${x - 18} ${y + 2} Q ${x - 8} ${y - 6} ${x} ${y + 2} Q ${x + 8} ${y + 10} ${x + 18} ${y + 2}`, fill: "none", stroke: color, "stroke-width": 2.5 }));
+      svg.appendChild(svgEl("path", { d: `M${x - 18} ${y + 8} Q ${x - 8} ${y} ${x} ${y + 8} Q ${x + 8} ${y + 16} ${x + 18} ${y + 8}`, fill: "none", stroke: color, "stroke-width": 2.5 }));
+    } else if (s.terrain === "cantonment") {
+      svg.appendChild(svgEl("rect", { x: x - 14, y: y - 2, width: 12, height: 12, fill: color }));
+      svg.appendChild(svgEl("rect", { x: x + 2, y: y - 8, width: 14, height: 18, fill: color }));
+    } else {
+      svg.appendChild(svgEl("path", { d: `M${x - 16} ${y + 8} L${x - 4} ${y - 8} L${x + 6} ${y + 2} L${x + 16} ${y - 6} L${x + 18} ${y + 8} Z`, fill: color }));
+    }
+  } else if (step.kind === "supply") {
+    if (s.power === "vehicle") {
+      svg.appendChild(svgEl("rect", { x: x - 16, y: y - 6, width: 28, height: 12, rx: 2, fill: color }));
+      svg.appendChild(svgEl("circle", { cx: x - 8, cy: y + 8, r: 3, fill: color }));
+      svg.appendChild(svgEl("circle", { cx: x + 8, cy: y + 8, r: 3, fill: color }));
+    } else if (s.power === "field") {
+      svg.appendChild(svgEl("rect", { x: x - 12, y: y - 8, width: 24, height: 16, rx: 2, fill: color }));
+    } else {
+      svg.appendChild(svgEl("rect", { x: x - 14, y: y - 7, width: 24, height: 14, rx: 2, fill: color }));
+      svg.appendChild(svgEl("rect", { x: x + 10, y: y - 3, width: 4, height: 6, fill: color }));
+    }
+  } else if (step.kind === "antenna") {
+    if (s.antenna === "whip") {
+      svg.appendChild(svgEl("line", { x1: x, y1: y + 10, x2: x, y2: y - 12, stroke: color, "stroke-width": 2.5 }));
+    } else if (s.antenna === "dipole") {
+      svg.appendChild(svgEl("line", { x1: x - 14, y1: y + 10, x2: x - 14, y2: y - 4, stroke: color, "stroke-width": 2 }));
+      svg.appendChild(svgEl("line", { x1: x + 14, y1: y + 10, x2: x + 14, y2: y - 4, stroke: color, "stroke-width": 2 }));
+      svg.appendChild(svgEl("line", { x1: x - 14, y1: y - 4, x2: x + 14, y2: y - 4, stroke: color, "stroke-width": 2 }));
+    } else {
+      svg.appendChild(svgEl("line", { x1: x - 16, y1: y + 10, x2: x - 16, y2: y + 2, stroke: color, "stroke-width": 2 }));
+      svg.appendChild(svgEl("line", { x1: x + 16, y1: y + 10, x2: x + 16, y2: y + 2, stroke: color, "stroke-width": 2 }));
+      svg.appendChild(svgEl("line", { x1: x - 16, y1: y + 2, x2: x + 16, y2: y + 2, stroke: color, "stroke-width": 2 }));
+    }
+  } else if (step.kind === "atu") {
+    svg.appendChild(svgEl("rect", { x: x - 14, y: y - 8, width: 28, height: 18, rx: 3, fill: "none", stroke: color, "stroke-width": 2 }));
+    svg.appendChild(svgEl("circle", { cx: x, cy: y + 1, r: 4, fill: color }));
+  } else if (step.kind === "call") {
+    svg.appendChild(svgEl("rect", { x: x - 14, y: y - 8, width: 28, height: 16, rx: 3, fill: color }));
+    svg.appendChild(svgEl("line", { x1: x + 8, y1: y - 8, x2: x + 8, y2: y - 16, stroke: color, "stroke-width": 2 }));
+  } else if (step.kind === "path") {
+    svg.appendChild(svgEl("path", { d: `M${x - 16} ${y + 8} Q ${x} ${y - 14} ${x + 16} ${y + 8}`, fill: "none", stroke: color, "stroke-width": 2.5 }));
+  } else if (s.traffic === "data") {
+    svg.appendChild(svgEl("rect", { x: x - 14, y: y - 4, width: 8, height: 8, fill: color }));
+    svg.appendChild(svgEl("rect", { x: x - 3, y: y - 4, width: 8, height: 8, fill: color }));
+    svg.appendChild(svgEl("rect", { x: x + 8, y: y - 4, width: 8, height: 8, fill: color }));
+  } else {
+    svg.appendChild(svgEl("path", { d: `M${x - 14} ${y} Q ${x - 7} ${y - 8} ${x} ${y} Q ${x + 7} ${y + 8} ${x + 14} ${y}`, fill: "none", stroke: color, "stroke-width": 2 }));
+  }
+}
+
+function drawDeployment(s, model) {
+  const svg = $("deployment");
+  const steps = deploymentSteps(s, model);
+  svg.innerHTML = "";
+  svg.appendChild(svgEl("rect", { x: 0, y: 0, width: 920, height: 168, fill: "#f4fafc" }));
+  svg.appendChild(svgEl("text", { x: 20, y: 24, fill: "#0c1c2b", "font-size": 14, "font-family": "Barlow, sans-serif" }, "Field deployment, end to end"));
+
+  const width = 112;
+  const gap = 16;
+  const start = 18;
+  steps.forEach((step, index) => {
+    const x = start + index * (width + gap);
+    const color = step.state === "ok" ? "#1f8a4c" : step.state === "warn" ? "#b86a12" : step.state === "fail" ? "#b43333" : "#8aa0ae";
+    const fill = step.state === "ok" ? "#eef8f1" : step.state === "warn" ? "#fff6ea" : step.state === "fail" ? "#fdeeee" : "#f3f6f8";
+    svg.appendChild(svgEl("rect", { x, y: 40, width, height: 112, rx: 12, fill, stroke: color, "stroke-width": 1.5 }));
+    svg.appendChild(svgEl("circle", { cx: x + 16, cy: 56, r: 9, fill: color }));
+    svg.appendChild(svgEl("text", { x: x + 16, y: 60, fill: "white", "font-size": 11, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, String(index + 1)));
+    drawStepIcon(svg, step, s, x + width / 2, 78, color);
+    svg.appendChild(svgEl("text", { x: x + width / 2, y: 112, fill: "#0c1c2b", "font-size": 13, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, step.title));
+    svg.appendChild(svgEl("text", { x: x + width / 2, y: 128, fill: color, "font-size": 11, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, step.detail));
+    if (step.note) {
+      svg.appendChild(svgEl("text", { x: x + width / 2, y: 142, fill: "#5c7384", "font-size": 11, "text-anchor": "middle", "font-family": "Barlow, sans-serif" }, step.note));
+    }
+    if (index < steps.length - 1) {
+      const ax = x + width + 2;
+      svg.appendChild(svgEl("path", { d: `M${ax} 96 L${ax + 10} 96`, stroke: step.state === "ok" || step.state === "warn" ? color : "#c5d2da", "stroke-width": 2 }));
+    }
+  });
+
+  const summary = steps.map((step, index) => `${index + 1} ${step.title}: ${step.detail}`).join(" · ");
+  svg.setAttribute("aria-label", summary);
+}
+
 function drawDiagram(s, model) {
   const svg = $("diagram");
   svg.innerHTML = "";
@@ -458,6 +563,7 @@ function drawDiagram(s, model) {
 function render() {
   const model = evaluate(state);
   const scene = sceneFor(state);
+  drawDeployment(state, model);
   drawDiagram(state, model);
   $("sceneImg").src = scene.image;
   $("sceneImg").alt = scene.alt;
